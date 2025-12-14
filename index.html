@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍆 Conception Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e8e8e8;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: #0f3460;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            color: #e94560;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #bbb;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e8e8e8;
+            font-weight: 600;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e94560;
+            border-radius: 10px;
+            background: #16213e;
+            color: #e8e8e8;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input[type="date"]:focus {
+            outline: none;
+            border-color: #ff6b9d;
+            box-shadow: 0 0 15px rgba(233, 69, 96, 0.4);
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b9d 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(233, 69, 96, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 25px;
+            background: #16213e;
+            border-radius: 15px;
+            border-left: 5px solid #e94560;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #0f3460;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .result-label {
+            color: #ff6b9d;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .result-value {
+            font-size: 1.3em;
+            color: #e8e8e8;
+            margin-bottom: 8px;
+        }
+
+        .result-comment {
+            color: #bbb;
+            font-style: italic;
+            line-height: 1.6;
+            margin-top: 10px;
+            padding: 10px;
+            background: #0f3460;
+            border-radius: 8px;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .holiday-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b9d 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .warning {
+            background: #1a1a2e;
+            border: 2px dashed #e94560;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+            color: #ff6b9d;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍆 Conception Calculator</h1>
+        <p class="subtitle">Discover the awkward truth about your existence</p>
+
+        <div class="input-group">
+            <label for="birthdate">Enter Your Birth Date:</label>
+            <input type="date" id="birthdate" max="2025-12-14">
+        </div>
+
+        <button onclick="calculateConception()">Calculate My Origin Story 🔍</button>
+
+        <div class="results" id="results"></div>
+    </div>
+
+    <script>
+        const holidays = [
+            { name: "New Year's Day", month: 1, day: 1, emoji: "🎊" },
+            { name: "Valentine's Day", month: 2, day: 14, emoji: "❤️" },
+            { name: "St. Patrick's Day", month: 3, day: 17, emoji: "☘️" },
+            { name: "April Fool's Day", month: 4, day: 1, emoji: "🤡" },
+            { name: "Cinco de Mayo", month: 5, day: 5, emoji: "🌮" },
+            { name: "Fourth of July", month: 7, day: 4, emoji: "🎆" },
+            { name: "Halloween", month: 10, day: 31, emoji: "🎃" },
+            { name: "Thanksgiving", month: 11, day: 0, emoji: "🦃" }, // Special handling
+            { name: "Christmas Eve", month: 12, day: 24, emoji: "🎄" },
+            { name: "Christmas", month: 12, day: 25, emoji: "🎅" },
+            { name: "New Year's Eve", month: 12, day: 31, emoji: "🥂" }
+        ];
+
+        const holidayComments = {
+            "New Year's Day": "Wow, someone started the year with a BANG! 🎊 Nothing says 'New Year, New Me' like making a whole new person.",
+            "Valentine's Day": "Aww, a Valentine's Day baby! ❤️ Your parents actually took that Hallmark holiday seriously. How romantic... and predictable.",
+            "St. Patrick's Day": "Conceived on St. Paddy's Day! ☘️ Looks like someone got VERY lucky after a few too many green beers.",
+            "April Fool's Day": "April Fool's Day conception! 🤡 The universe's greatest prank was making YOU happen that day.",
+            "Cinco de Mayo": "Cinco de Mayo! 🌮 Nothing says passion like tequila and tacos. Your parents had a fiesta alright.",
+            "Fourth of July": "Fourth of July fireworks! 🎆 Guess the fireworks weren't the only thing going off that night.",
+            "Halloween": "Halloween! 🎃 Something spooky happened nine months before you arrived. Maybe your parents' costumes were TOO good.",
+            "Thanksgiving": "Thanksgiving! 🦃 Your parents were thankful for more than just the turkey that year. Someone worked up an appetite!",
+            "Christmas Eve": "Christmas Eve! 🎄 Someone was unwrapping more than presents that night. Santa wasn't the only one coming...",
+            "Christmas": "Christmas Day! 🎅 Merry XXXmas! Your parents found time between opening gifts for... making one.",
+            "New Year's Eve": "New Year's Eve! 🥂 The countdown wasn't the only climax that night. Talk about ending the year with a bang!"
+        };
+
+        const weekendComments = [
+            "A weekend warrior! Your parents had nothing better to do on a lazy Saturday/Sunday. 😏",
+            "Weekend conception! Someone's week was stressful enough that they needed to 'unwind' on the weekend.",
+            "Ah yes, the classic weekend special. No work the next day = bad decisions were made.",
+            "Weekend baby alert! Your parents had that 'finally got time for each other' energy.",
+        ];
+
+        const weekdayComments = [
+            "A weekday conception? Either someone called in sick or this was a very productive lunch break. 📞",
+            "Midweek action! Your parents didn't even wait for the weekend. The passion was URGENT.",
+            "Conceived on a work night? Someone threw caution (and their alarm clock) to the wind. ⏰",
+            "A Tuesday/Wednesday baby? Your parents said 'why wait for Friday?' Champions don't need weekends.",
+        ];
+
+        function getThanksgivingDate(year) {
+            // Fourth Thursday of November
+            const nov1 = new Date(year, 10, 1);
+            const firstThursday = 1 + (4 - nov1.getDay() + 7) % 7;
+            return new Date(year, 10, firstThursday + 21);
+        }
+
+        function isNearHoliday(date, daysThreshold = 12) {
+            const year = date.getFullYear();
+            
+            for (let holiday of holidays) {
+                let holidayDate;
+                
+                if (holiday.name === "Thanksgiving") {
+                    holidayDate = getThanksgivingDate(year);
+                } else {
+                    holidayDate = new Date(year, holiday.month - 1, holiday.day);
+                }
+                
+                const diffTime = Math.abs(date - holidayDate);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                if (diffDays <= daysThreshold) {
+                    return { holiday: holiday.name, emoji: holiday.emoji, exact: diffDays === 0 };
+                }
+            }
+            return null;
+        }
+
+        function isWeekend(date) {
+            const day = date.getDay();
+            return day === 0 || day === 6;
+        }
+
+        function getNearestWeekend(date) {
+            const day = date.getDay();
+            
+            if (day === 0 || day === 6) return date;
+            
+            const daysTillSaturday = 6 - day;
+            const daysSinceSaturday = day - 6;
+            const daysTillSunday = 7 - day;
+            
+            if (day < 3) {
+                // Closer to previous weekend
+                const prevSunday = new Date(date);
+                prevSunday.setDate(date.getDate() - day);
+                return prevSunday;
+            } else {
+                // Closer to next weekend
+                const nextSaturday = new Date(date);
+                nextSaturday.setDate(date.getDate() + daysTillSaturday);
+                return nextSaturday;
+            }
+        }
+
+        function calculateConception() {
+            const birthdateInput = document.getElementById('birthdate').value;
+            
+            if (!birthdateInput) {
+                alert('Please enter your birth date!');
+                return;
+            }
+
+            const birthdate = new Date(birthdateInput);
+            
+            // Calculate conception date (approximately 266 days before birth)
+            const conceptionDate = new Date(birthdate);
+            conceptionDate.setDate(birthdate.getDate() - 266);
+            
+            // Check for holiday
+            const holidayInfo = isNearHoliday(conceptionDate);
+            
+            // Round to nearest weekend
+            const weekendDate = getNearestWeekend(conceptionDate);
+            const wasWeekend = isWeekend(conceptionDate);
+            
+            // Format dates
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const conceptionStr = conceptionDate.toLocaleDateString('en-US', options);
+            const weekendStr = weekendDate.toLocaleDateString('en-US', options);
+            
+            // Build results
+            let html = `
+                <div class="result-item">
+                    <div class="result-label">📅 Actual Conception Date (Estimated)</div>
+                    <div class="result-value">${conceptionStr}</div>
+                </div>
+            `;
+            
+            if (holidayInfo) {
+                html += `
+                    <div class="result-item">
+                        <div class="result-label">${holidayInfo.emoji} HOLIDAY ALERT!</div>
+                        <div class="result-value">${holidayInfo.holiday}</div>
+                        <div class="holiday-badge">${holidayInfo.exact ? 'EXACT MATCH!' : 'Within 12 days'}</div>
+                        <div class="result-comment">
+                            ${holidayComments[holidayInfo.holiday]}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            if (wasWeekend) {
+                const randomComment = weekendComments[Math.floor(Math.random() * weekendComments.length)];
+                html += `
+                    <div class="result-item">
+                        <div class="result-label">🎉 Weekend Baby!</div>
+                        <div class="result-value">Conceived on a ${conceptionDate.toLocaleDateString('en-US', { weekday: 'long' })}</div>
+                        <div class="result-comment">${randomComment}</div>
+                    </div>
+                `;
+            } else {
+                const randomComment = weekdayComments[Math.floor(Math.random() * weekdayComments.length)];
+                html += `
+                    <div class="result-item">
+                        <div class="result-label">💼 Weekday Conception</div>
+                        <div class="result-value">Actually conceived on a ${conceptionDate.toLocaleDateString('en-US', { weekday: 'long' })}</div>
+                        <div class="result-comment">${randomComment}</div>
+                        <div class="result-label" style="margin-top: 15px;">🛏️ Nearest Weekend</div>
+                        <div class="result-value">${weekendStr}</div>
+                        <div class="result-comment">But if we're being realistic, your parents probably waited for the weekend.</div>
+                    </div>
+                `;
+            }
+            
+            html += `
+                <div class="warning">
+                    ⚠️ Disclaimer: This is comedy, not science! Actual conception dates vary. 
+                    Don't use this information for evil (like confronting your parents at dinner).
+                </div>
+            `;
+            
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = html;
+            resultsDiv.classList.add('show');
+        }
+
+        // Set max date to today
+        document.getElementById('birthdate').max = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>
